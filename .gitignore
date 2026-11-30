@@ -1,5 +1,34 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Build & packaging outputs
 build/
 dist/
+AppDir/
+*.egg-info/
+*.AppImage
+*.flatpak
+.flatpak-builder/
+*.dmg
+*.exe
+*.pkg.tar.*
+
+# PyInstaller specs (except tracked spec)
 *.spec
+!packaging/pyinstaller/opengear360.spec
+
+# Python caches
 __pycache__/
-venv/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo

@@ -1,0 +1,34 @@
+app-id: io.github.opengear360.OpenGear360
+runtime: org.kde.Platform
+runtime-version: '6.8'
+sdk: org.kde.Sdk
+command: opengear360
+finish-args:
+  - --share=ipc
+  - --socket=fallback-x11
+  - --socket=wayland
+  - --device=dri
+  - --filesystem=home
+
+modules:
+  - name: python3-deps
+    buildsystem: simple
+    build-options:
+      build-args:
+        - --share=network
+    build-commands:
+      - pip3 install --no-cache-dir --prefix=/app PySide6-Essentials opencv-python-headless numpy piexif Pillow
+    sources: []
+
+  - name: opengear360
+    buildsystem: simple
+    build-commands:
+      - pip3 install --no-deps --no-build-isolation --prefix=/app .
+      - install -Dm644 packaging/linux/io.github.opengear360.OpenGear360.desktop /app/share/applications/io.github.opengear360.OpenGear360.desktop
+      - sed -i 's|^Exec=OpenGear360|Exec=opengear360|' /app/share/applications/io.github.opengear360.OpenGear360.desktop
+      - install -Dm644 packaging/linux/io.github.opengear360.OpenGear360.metainfo.xml /app/share/metainfo/io.github.opengear360.OpenGear360.metainfo.xml
+      - install -Dm644 assets/icons/opengear360.svg /app/share/icons/hicolor/scalable/apps/io.github.opengear360.OpenGear360.svg
+      - install -Dm644 assets/icons/opengear360.png /app/share/icons/hicolor/512x512/apps/io.github.opengear360.OpenGear360.png
+    sources:
+      - type: dir
+        path: ../../..

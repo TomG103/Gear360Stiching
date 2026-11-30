@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.opengear360.OpenGear360</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>OpenGear360</name>
+  <developer id="io.github.opengear360">
+    <name>OpenGear360 Contributors</name>
+  </developer>
+  <summary>Stitch Samsung Gear 360 dual-fisheye photos and videos into 360° equirectangular media</summary>
+  <description>
+    <p>
+      OpenGear360 is an open-source replacement for the discontinued Samsung Gear 360 desktop software.
+      It converts dual-fisheye photos and MP4 videos from the Gear 360 (2017 SM-R210 and 2016 SM-C200)
+      into seamless equirectangular 360° files ready for YouTube, Google Photos, and VR players.
+    </p>
+    <ul>
+      <li>3D RANSAC-Kabsch automatic seam alignment</li>
+      <li>4-level Laplacian multi-band blending with circular wrap padding</li>
+      <li>Automatic lens-to-lens exposure and color balancing</li>
+      <li>Interactive 360° pan/tilt/zoom preview and manual horizon leveling</li>
+      <li>GPano XMP photo metadata and GSpherical MP4 video metadata injection</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.opengear360.OpenGear360.desktop</launchable>
+  <url type="homepage">https://github.com/opengear360/OpenGear360</url>
+  <url type="bugtracker">https://github.com/opengear360/OpenGear360/issues</url>
+  <provides>
+    <binary>OpenGear360</binary>
+  </provides>
+  <content_rating type="oars-1.1" />
+  <releases>
+    <release version="1.0.0" date="2026-11-30">
+      <description>
+        <p>Initial v1.0.0 release with PySide6 studio UI, 3D auto-alignment, multi-band blending, and MP4 video stitching.</p>
+      </description>
+    </release>
+  </releases>
+</component>

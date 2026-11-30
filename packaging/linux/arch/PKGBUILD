@@ -1,0 +1,46 @@
+# Maintainer: OpenGear360 Contributors
+pkgname=opengear360
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Stitch Samsung Gear 360 dual-fisheye photos and videos into 360 equirectangular media"
+arch=('any')
+url="https://github.com/opengear360/OpenGear360"
+license=('GPL-3.0-or-later')
+depends=(
+  'python'
+  'pyside6'
+  'python-numpy'
+  'python-opencv'
+  'python-pillow'
+  'python-piexif'
+  'ffmpeg'
+)
+makedepends=(
+  'python-build'
+  'python-installer'
+  'python-setuptools'
+  'python-wheel'
+)
+source=("$pkgname-$pkgver.tar.gz::https://github.com/opengear360/OpenGear360/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+  cd "OpenGear360-$pkgver"
+  python -m build --wheel --no-isolation
+}
+
+package() {
+  cd "OpenGear360-$pkgver"
+  python -m installer --destdir="$pkgdir" dist/*.whl
+  install -Dm644 packaging/linux/io.github.opengear360.OpenGear360.desktop \
+    "$pkgdir/usr/share/applications/io.github.opengear360.OpenGear360.desktop"
+  sed -i 's|^Exec=OpenGear360|Exec=opengear360|' \
+    "$pkgdir/usr/share/applications/io.github.opengear360.OpenGear360.desktop"
+  install -Dm644 packaging/linux/io.github.opengear360.OpenGear360.metainfo.xml \
+    "$pkgdir/usr/share/metainfo/io.github.opengear360.OpenGear360.metainfo.xml"
+  install -Dm644 assets/icons/opengear360.svg \
+    "$pkgdir/usr/share/icons/hicolor/scalable/apps/io.github.opengear360.OpenGear360.svg"
+  install -Dm644 assets/icons/opengear360.png \
+    "$pkgdir/usr/share/icons/hicolor/512x512/apps/io.github.opengear360.OpenGear360.png"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

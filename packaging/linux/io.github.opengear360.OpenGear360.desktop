@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=OpenGear360
+GenericName=360° Panorama Stitcher
+Comment=Stitch Samsung Gear 360 dual-fisheye photos and videos into equirectangular 360° media
+Exec=OpenGear360 %F
+Icon=io.github.opengear360.OpenGear360
+Terminal=false
+Categories=Graphics;Photography;2DGraphics;
+MimeType=image/jpeg;image/png;image/webp;video/mp4;video/quicktime;
+StartupNotify=true
+Keywords=gear360;360;panorama;equirectangular;stitcher;fisheye;
