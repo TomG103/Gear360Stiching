@@ -80,7 +80,7 @@ jobs:
           path: dist/*.flatpak
 
   build-macos:
-    runs-on: macos-latest
+    runs-on: self-hosted
     steps:
       - uses: actions/checkout@v4
 
